@@ -11,6 +11,9 @@ See [the v1.0.5 architecture and pilot specification](docs/PEOPLE_FIRST_AI_MARKE
 ## Open node communication — proposed v1.0.6
 See [v1.0.6 compact secure node communication](docs/OPEN_NODE_COMMUNICATION_1.0.6.md). This proposes small versioned binary messages, authenticated encrypted connections, and measurements against JSON. **This is documentation, not an implemented network protocol.**
 
+## Scaling architecture — proposed v1.0.7
+See [v1.0.7 scaling toward 20 million participants](docs/SCALING_20_MILLION_NODES_1.0.7.md). Proposed distributed coordination, compact control traffic, bounded peer connections, job recovery and staged load testing. **Twenty-million-node scalability is a target, not a demonstrated capability.**
+
 ## Roadmap
 1. Energy profitability and measured dispatch.
 2. Hardware-aware scheduling and authenticated workers.
