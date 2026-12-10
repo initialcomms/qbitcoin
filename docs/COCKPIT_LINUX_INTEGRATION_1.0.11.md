@@ -1,34 +1,32 @@
 # QBitcoin 1.0.11 — Integration with Cockpit for Linux
 
-**Status: proposed integration, not implemented.**
+**Status:** initial read-only extension code published; **not yet tested on a real Linux host**. Worker/API integration and controls are not implemented.
 
 ## Clarification
-**Cockpit** refers to the existing open-source Linux web administration software (typically served on port 9090), not a newly invented QBitcoin dashboard. The QBitcoin UI should be packaged as a **Cockpit extension** inside the established Linux administration interface. The mobile-first design in 1.0.9 and 1.0.10 remains a visual direction, not a replacement for Cockpit.
+Cockpit means the existing open-source Linux web administration interface, typically served on port 9090. QBitcoin is intended to appear **inside Cockpit as an extension**, not to replace Cockpit or create a separate product with the same name. Earlier mobile-first visual concepts in v1.0.9 and v1.0.10 remain design guidance only.
 
-## Proposed Cockpit extension
-- Add a **QBitcoin** navigation entry to Cockpit using its supported package/manifest extension mechanism.
-- Present worker status, CPU/GPU utilisation, active jobs, job verification, energy telemetry, heat estimates, and clearly labelled *demo* credits.
-- Provide pause/resume and policy controls through a narrowly scoped local QBitcoin service, with explicit permissions and confirmations.
-- Integrate optional Home Assistant control separately, only after user opt-in.
-- Reuse Cockpit's login/session and host administration capabilities; do not build an independent privileged web login.
-- Use a responsive UI suitable for mobile, tablet and desktop within Cockpit.
+## Implemented so far
+- [Extension source](../cockpit/qbitcoin/) includes a Cockpit manifest, responsive HTML and JavaScript.
+- A QBitcoin navigation page and refreshable, unprivileged local `qbitcoin.service` status query are implemented in source.
+- Compute, power, heat and rewards are explicitly marked Not connected.
+- [Installation, checks, troubleshooting and removal instructions](../cockpit/README.md) are available.
+- There has been **no real Linux host validation yet**; the extension does not install a worker or provide mining/cryptocurrency functionality.
 
-## Architecture
-1. Existing Cockpit web interface loads the QBitcoin extension.
-2. The extension reads status from an authenticated, least-privilege local QBitcoin service/API.
-3. QBitcoin worker process runs independently of the browser and reports jobs, power and health.
-4. Optional integrations (GPU telemetry, Home Assistant, tariffs) have scoped credentials and graceful fallback when unavailable.
-5. Control actions are audited, validated and restricted to permitted users. Never expose raw command execution through the UI.
+## Proposed architecture
+1. Cockpit loads the QBitcoin extension in the existing authenticated Linux management session.
+2. The extension reads a narrowly scoped, local QBitcoin worker status API.
+3. The independent worker reports actual jobs, hardware, energy and health data.
+4. Optional GPU, tariff and Home Assistant integrations require opt-in and restricted credentials.
+5. Pause/resume and policy controls require authorization, input validation, logging and safety checks.
 
-## Practical milestones
-1. Inspect the current Linux worker/prototype and Cockpit extension APIs.
-2. Build a minimal installable Cockpit package with a QBitcoin menu item and read-only demo status.
-3. Connect actual local worker state; test disconnected/error states.
-4. Add authenticated pause/resume controls and safety limits.
-5. Add optional telemetry and Home Assistant integration.
-6. Package/test on supported Ubuntu and other Linux distributions, with documented installation and removal.
+## Next steps
+1. Install the extension in a real Cockpit session and verify navigation, service detection and error handling.
+2. Define and connect the local worker API; never fabricate measured metrics.
+3. Add safe, authenticated controls.
+4. Test accessibility, responsive layouts and supported Linux distributions.
+5. Document packaging and deployment for general users.
 
-## Security and honesty
-Do not expose Cockpit directly to the public internet without appropriate network security. No fabricated live metrics or spendable token claims. Computing rewards and heat estimates must be labelled according to whether they are simulated, estimated or measured.
+## Security
+Keep Cockpit behind trusted network access; do not publish it directly to the internet. Avoid unbounded shell execution and exposing secrets. Label simulated credits, estimated heat and measured energy separately. No guaranteed returns.
 
-**This document records the correct target integration. No Cockpit extension, installer, or production-ready QBitcoin integration is delivered by this documentation update.**
+**The extension is an early working-code prototype, not a validated production integration.**
