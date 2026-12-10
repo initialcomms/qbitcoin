@@ -5,8 +5,8 @@ Linux-first experimental distributed computing, AI and heat reuse project.
 ## Existing experimental prototype
 The local Python/SQLite scheduler matches manually declared hardware capacity, retries expired job leases and verifies a deterministic hash workload with one demo credit per completed job. The energy engine estimates marginal electricity cost, foregone solar exports, avoided gas heating and hypothetical compute revenue. Credits have no monetary value. This is not a cryptocurrency, production network, or equipment safety controller.
 
-## People-first AI marketplace — proposed v1.0.4
-See [the v1.0.4 architecture and pilot specification](docs/HOUSEHOLD_AI_MARKETPLACE_1.0.4.md). This documents priority for small, independent contributors, a proposed 1% data-centre rate, separately compensated core providers, paid AI compute services, Home Assistant-controlled heat reuse in homes, offices, workshops and other buildings and measurable pilot criteria. **It is a design proposal, not a functioning marketplace or guaranteed income.**
+## People-first AI marketplace — proposed v1.0.5
+See [the v1.0.5 architecture and pilot specification](docs/PEOPLE_FIRST_AI_MARKETPLACE_1.0.5.md). Individuals and small organisations can contribute computing from homes, offices, workshops or other suitable buildings. The proposal covers paid AI computing, useful heat reuse, Home Assistant orchestration, full standard rewards for small contributors and a proposed 1% rate for commercial data centres, with separate compensation for essential core infrastructure. **This is a design proposal, not a functioning marketplace or guaranteed income.**
 
 ## Roadmap
 1. Energy profitability and measured dispatch.
