@@ -14,6 +14,9 @@ See [v1.0.6 compact secure node communication](docs/OPEN_NODE_COMMUNICATION_1.0.
 ## Scaling architecture — proposed v1.0.7
 See [v1.0.7 scaling toward 20 million participants](docs/SCALING_20_MILLION_NODES_1.0.7.md). Proposed distributed coordination, compact control traffic, bounded peer connections, job recovery and staged load testing. **Twenty-million-node scalability is a target, not a demonstrated capability.**
 
+## Nine-million-participant architecture — proposed v1.0.8
+See [v1.0.8 practical design for nine million participants](docs/NINE_MILLION_PARTICIPANTS_1.0.8.md). This refines coordination, shard sizing, useful-work verification, data transfer, safety and staged validation using illustrative concurrency assumptions. **Nine million is a planning target, not a tested capacity.**
+
 ## Roadmap
 1. Energy profitability and measured dispatch.
 2. Hardware-aware scheduling and authenticated workers.
