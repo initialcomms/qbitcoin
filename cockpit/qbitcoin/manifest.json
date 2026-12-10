@@ -1,0 +1,10 @@
+{
+  "version": 0,
+  "tools": {
+    "qbitcoin": {
+      "label": "QBitcoin",
+      "path": "index.html",
+      "order": 70
+    }
+  }
+}
