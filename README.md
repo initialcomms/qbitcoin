@@ -23,6 +23,9 @@ See [v1.0.9 iPhone-inspired UI design](docs/IOS_STYLE_UI_1.0.9.md). A polished r
 ## Cockpit UI refinement — proposed v1.0.10
 See [v1.0.10 QBitcoin Cockpit UI improvement](docs/COCKPIT_UI_IMPROVEMENT_1.0.10.md). An incremental refinement of the mobile-first dashboard, bringing compute, energy, heat, rewards and network status into one control centre with proposed operating modes. **Design only; controls are not implemented.**
 
+## Cockpit for Linux integration — proposed v1.0.11
+See [v1.0.11 integration with existing Cockpit for Linux](docs/COCKPIT_LINUX_INTEGRATION_1.0.11.md). **Clarification:** Cockpit is the existing open-source Linux administration interface; QBitcoin aims to appear inside it as an extension, not to replace it with a separate product. **This integration is planned, not implemented.**
+
 ## Roadmap
 1. Energy profitability and measured dispatch.
 2. Hardware-aware scheduling and authenticated workers.
