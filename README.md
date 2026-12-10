@@ -17,6 +17,9 @@ See [v1.0.7 scaling toward 20 million participants](docs/SCALING_20_MILLION_NODE
 ## Nine-million-participant architecture — proposed v1.0.8
 See [v1.0.8 practical design for nine million participants](docs/NINE_MILLION_PARTICIPANTS_1.0.8.md). This refines coordination, shard sizing, useful-work verification, data transfer, safety and staged validation using illustrative concurrency assumptions. **Nine million is a planning target, not a tested capacity.**
 
+## Mobile-first interface — proposed v1.0.9
+See [v1.0.9 iPhone-inspired UI design](docs/IOS_STYLE_UI_1.0.9.md). A polished responsive dashboard for compute, heating, wallet, network and settings across suitable buildings. **This is a UI design specification, not a released app or working wallet.**
+
 ## Roadmap
 1. Energy profitability and measured dispatch.
 2. Hardware-aware scheduling and authenticated workers.
