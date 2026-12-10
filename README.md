@@ -23,6 +23,9 @@ The local Python/SQLite scheduler matches manually declared hardware capacity, r
 - [v1.0.10 — Cockpit-style UI refinement](docs/COCKPIT_UI_IMPROVEMENT_1.0.10.md): conceptual dashboard layout; **the name was clarified in 1.0.11**.
 - [v1.0.11 — Integration with Cockpit for Linux](docs/COCKPIT_LINUX_INTEGRATION_1.0.11.md): integration plan and initial read-only extension code.
 
+## Public network dashboard
+- [Network status dashboard source](docs/index.html) and [setup/telemetry instructions](docs/NETWORK_DASHBOARD.md). The page currently shows **Awaiting verified live telemetry**; GitHub Pages needs enabling in repository settings and no telemetry collector is deployed. The new long-term target is 30 billion potential addresses, not unique people.
+
 ## Development priorities
 1. Install and test the extension in a real Cockpit Linux session.
 2. Define a stable local QBitcoin worker status API; display measured worker and job state.
