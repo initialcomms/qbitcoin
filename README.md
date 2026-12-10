@@ -26,6 +26,9 @@ See [v1.0.10 QBitcoin Cockpit UI improvement](docs/COCKPIT_UI_IMPROVEMENT_1.0.10
 ## Cockpit for Linux integration — proposed v1.0.11
 See [v1.0.11 integration with existing Cockpit for Linux](docs/COCKPIT_LINUX_INTEGRATION_1.0.11.md). **Clarification:** Cockpit is the existing open-source Linux administration interface; QBitcoin aims to appear inside it as an extension, not to replace it with a separate product. **This integration is planned, not implemented.**
 
+## Experimental Cockpit for Linux plugin
+A [read-only, installable Cockpit extension](cockpit/README.md) is now in the repository at [`cockpit/qbitcoin/`](cockpit/qbitcoin/). It displays local `qbitcoin.service` status and clearly marks other metrics as not connected. **Not yet tested on a real Linux host; not a working compute controller or wallet.**
+
 ## Roadmap
 1. Energy profitability and measured dispatch.
 2. Hardware-aware scheduling and authenticated workers.
