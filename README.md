@@ -8,6 +8,9 @@ The local Python/SQLite scheduler matches manually declared hardware capacity, r
 ## People-first AI marketplace — proposed v1.0.5
 See [the v1.0.5 architecture and pilot specification](docs/PEOPLE_FIRST_AI_MARKETPLACE_1.0.5.md). Individuals and small organisations can contribute computing from homes, offices, workshops or other suitable buildings. The proposal covers paid AI computing, useful heat reuse, Home Assistant orchestration, full standard rewards for small contributors and a proposed 1% rate for commercial data centres, with separate compensation for essential core infrastructure. **This is a design proposal, not a functioning marketplace or guaranteed income.**
 
+## Open node communication — proposed v1.0.6
+See [v1.0.6 compact secure node communication](docs/OPEN_NODE_COMMUNICATION_1.0.6.md). This proposes small versioned binary messages, authenticated encrypted connections, and measurements against JSON. **This is documentation, not an implemented network protocol.**
+
 ## Roadmap
 1. Energy profitability and measured dispatch.
 2. Hardware-aware scheduling and authenticated workers.
