@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QBitcoin 1.0.1 — concept dashboard</title>
+<style>body{font:16px system-ui;background:#101827;color:#f5f7fb;margin:0;padding:24px}main{max-width:430px;margin:auto}section{background:#1d293a;border-radius:18px;padding:20px;margin:14px 0}button{border:0;border-radius:10px;padding:13px 18px;background:#48d4aa;color:#08261d;font-weight:700;cursor:pointer}button:focus-visible{outline:3px solid white}nav{display:flex;gap:8px}nav button{flex:1}nav button[aria-selected=false]{background:#344458;color:white}label{display:block;margin:12px 0}small{color:#b9c5d6}.hidden{display:none}h1{margin-bottom:5px}</style>
+<main><h1>QBitcoin</h1><small>Version 1.0.1 · Interactive concept, not real mining or money</small>
+<nav aria-label="Sections"><button data-tab="mine" aria-selected="true">Mine</button><button data-tab="wallet" aria-selected="false">Wallet</button><button data-tab="vote" aria-selected="false">Vote</button></nav>
+<section id="mine"><h2>My computer</h2><p id="status" role="status">Simulation paused</p><button id="toggle">Start simulation</button><label>Power mode <select id="mode"><option>Spare capacity</option><option>Full capacity</option><option>Smart energy (planned)</option></select></label><small>No CPU/GPU work runs. Home Assistant connection is not implemented.</small></section>
+<section id="wallet" class="hidden"><h2>Wallet</h2><p>Demo balance: 1,250 QBTC</p><small>Fictional display only. No keys, payments or transactions.</small></section>
+<section id="vote" class="hidden"><h2>Community vote</h2><form id="poll"><label><input type="radio" name="proposal" value="Private AI" checked> Private AI</label><label><input type="radio" name="proposal" value="Charity funding"> Charity funding</label><label><input type="radio" name="proposal" value="Compute heaters"> Compute heaters</label><button type="submit">Preview my vote</button></form><p id="vote-result" role="status"></p><small>This does not submit a network vote or record an identity.</small></section>
+</main><script>
+const tabs=document.querySelectorAll('[data-tab]');tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(t=>{const selected=t===b;t.setAttribute('aria-selected',String(selected));document.getElementById(t.dataset.tab).classList.toggle('hidden',!selected)})}));
+let active=false;document.getElementById('toggle').addEventListener('click',()=>{active=!active;document.getElementById('status').textContent=active?'Simulation enabled':'Simulation paused';document.getElementById('toggle').textContent=active?'Stop simulation':'Start simulation'});
+document.getElementById('poll').addEventListener('submit',e=>{e.preventDefault();document.getElementById('vote-result').textContent='Demo selection: '+new FormData(e.target).get('proposal')+'. No vote was sent.'});
+</script></html>
