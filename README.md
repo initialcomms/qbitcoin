@@ -20,6 +20,9 @@ See [v1.0.8 practical design for nine million participants](docs/NINE_MILLION_PA
 ## Mobile-first interface — proposed v1.0.9
 See [v1.0.9 iPhone-inspired UI design](docs/IOS_STYLE_UI_1.0.9.md). A polished responsive dashboard for compute, heating, wallet, network and settings across suitable buildings. **This is a UI design specification, not a released app or working wallet.**
 
+## Cockpit UI refinement — proposed v1.0.10
+See [v1.0.10 QBitcoin Cockpit UI improvement](docs/COCKPIT_UI_IMPROVEMENT_1.0.10.md). An incremental refinement of the mobile-first dashboard, bringing compute, energy, heat, rewards and network status into one control centre with proposed operating modes. **Design only; controls are not implemented.**
+
 ## Roadmap
 1. Energy profitability and measured dispatch.
 2. Hardware-aware scheduling and authenticated workers.
