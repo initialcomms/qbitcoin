@@ -29,5 +29,30 @@
     }
   }
   document.getElementById("refresh").addEventListener("click", refresh);
+  async function telemetry() {
+    try {
+      const d = JSON.parse(await cockpit.spawn(["cat", "/run/qbitcoin/status.json"], {superuser:false,err:"message"}));
+      if (!Number.isFinite(d.timestamp) || Math.abs(Date.now()/1000-d.timestamp)>20) throw Error("Stale telemetry");
+      document.getElementById("jobs").textContent = d.completed + " completed";
+      document.getElementById("queued").textContent = d.queued + " queued";
+      document.getElementById("credits").textContent = d.credits;
+      document.getElementById("resources").textContent = d.host + " · " + d.cpu_threads + " threads · load " + d.load.toFixed(2) + " · RAM " + d.ram_used_pct + "% of " + d.ram_gib + " GiB · uptime " + d.uptime + "s";
+      document.getElementById("gpu").textContent = "NVIDIA GPU: " + d.gpu;
+    } catch(e) {
+      for (const id of ["jobs","credits","resources"]) document.getElementById(id).textContent = "Unavailable";
+      for (const id of ["queued","gpu"]) document.getElementById(id).textContent = "";
+    }
+  }
+  document.getElementById("test").addEventListener("click", async () => {
+    const b = document.getElementById("test");
+    b.disabled = true;
+    try {
+      await cockpit.spawn(["systemctl","kill","--kill-whom=main","--signal=USR1","qbitcoin.service"], {superuser:"require",err:"message"});
+      error.textContent = "Test requested; wait for the next worker poll.";
+    } catch(e) { error.textContent = String(e.message || e); }
+    finally { b.disabled = false; }
+  });
   refresh();
+  telemetry();
+  setInterval(telemetry, 5000);
 }());
