@@ -1,0 +1,18 @@
+[Unit]
+Description=QBitcoin local experimental worker
+[Service]
+Type=exec
+DynamicUser=yes
+StateDirectory=qbitcoin
+WorkingDirectory=/var/lib/qbitcoin
+Environment=QBITCOIN_DB=/var/lib/qbitcoin/network.db
+ExecStart=/usr/bin/python3 /opt/qbitcoin/worker.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+CPUQuota=25%
+[Install]
+WantedBy=multi-user.target
