@@ -10,7 +10,7 @@
       // Cockpit executes this on the authenticated host, without superuser elevation.
       const output = await cockpit.spawn(
         ["systemctl", "show", "qbitcoin.service", "--property=LoadState,ActiveState,SubState", "--no-pager"],
-        { err: "message", superuser: "none" }
+        { err: "message", superuser: false }
       );
       const fields = Object.fromEntries(output.trim().split("\n").map(line => {
         const i = line.indexOf("="); return [line.slice(0, i), line.slice(i + 1)];
