@@ -4,6 +4,8 @@ Description=QBitcoin local experimental worker
 Type=exec
 DynamicUser=yes
 StateDirectory=qbitcoin
+RuntimeDirectory=qbitcoin
+RuntimeDirectoryMode=0755
 WorkingDirectory=/var/lib/qbitcoin
 Environment=QBITCOIN_DB=/var/lib/qbitcoin/network.db
 ExecStart=/usr/bin/python3 /opt/qbitcoin/worker.py
