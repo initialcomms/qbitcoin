@@ -1,29 +1,34 @@
-# QBitcoin 1.0 — Gunkai DigitalOcean launch plan
+# QBitcoin 1.x — provider-independent coordinator deployment
 
-Status: deployment plan only. No DNS records changed, no Droplet provisioned, and no public QBitcoin service deployed by this commit.
+Status: planning documentation only. No public coordinator deployed and no DNS changes made.
 
-## Domain
-The owner has confirmed `gunkai.co.uk` (reported expiration 11 February 2031). Do not alter existing apex, MX, SPF, DKIM, DMARC or other DNS records without reviewing them and obtaining explicit approval.
+## Hosting choices
+DigitalOcean is optional, not mandatory. An approved coordinator operator can use a self-hosted Ubuntu server, a Windows 11 Pro Hyper-V Ubuntu VM, a business server, DigitalOcean, or another VPS/cloud provider. The same software should work on any compatible host.
 
-Proposed hostnames:
-- `qbitcoin.gunkai.co.uk`: public-facing site (initially invitation-only)
-- `ai.gunkai.co.uk`: authenticated specialist AI gateway
-- `api.gunkai.co.uk`: coordinator API (not public until implemented and tested)
-- `nodes.gunkai.co.uk`: private administrative monitoring (VPN-only)
+For public internet reachability, the coordinator needs a reachable **public IPv4 or global IPv6 address**, or an explicitly configured secure tunnel/reverse proxy. A static public IP is convenient, but a stable DNS name with properly maintained DNS can also work. A fixed private LAN address (such as 192.168.x.x) alone is **not** globally reachable. CGNAT and ISP inbound-port restrictions may require a different ingress method. Do not expose an unprotected service or use unrestricted port forwarding.
 
-## Tomorrow: first DigitalOcean Droplet
-1. Create one Ubuntu 24.04 LTS Droplet in London or a nearby region, Basic shared CPU, around 2 GiB RAM, using SSH-key authentication.
-2. Enable DigitalOcean cloud firewall: SSH only from an approved admin IP/VPN; HTTPS 443 only when the application is hardened and ready; deny all other unsolicited inbound traffic. Restrict IPv4 and IPv6 equally.
-3. Enable automatic security updates, non-root sudo administration, host firewall, backups, and monitoring. Never commit credentials to GitHub.
-4. Confirm assigned IPv6 address and test inbound IPv6 reachability. Do not publish AAAA records until an HTTPS reverse proxy and intended service are operational.
-5. Add only reviewed AAAA records for the approved hostnames; issue TLS certificates and verify renewals. IPv4 fallback, if needed, should be through an isolated gateway.
-6. Keep worker connections outbound and authenticated; do not expose home-worker ports. Private AI files stay local unless explicitly shared.
+## DNS and endpoint
+A chosen hostname such as `api.gunkai.co.uk` may point via A (IPv4) or AAAA (IPv6) to the operator's public endpoint, independently of hosting company. The coordinator endpoint must use HTTPS/TLS with a valid certificate matching the hostname, authentication, node identity validation, revocation and rate limiting. Do not configure worker agents to blindly trust arbitrary IP addresses or disable certificate checks. If using a raw IP address, use a properly validated IP-address certificate or an authenticated overlay, not an insecure certificate exception.
+
+Domain ownership and DNS are independent of server hosting. Before changing `gunkai.co.uk` nameservers, inventory and preserve all existing records, especially MX, SPF, DKIM, DMARC, A, AAAA, CNAME and TXT. No DNS or registrar changes have been made.
+
+Proposed hostnames: `qbitcoin.gunkai.co.uk` (site), `ai.gunkai.co.uk` (authenticated AI), `api.gunkai.co.uk` (future coordinator API), `nodes.gunkai.co.uk` (private administration).
+
+## First local pilot — Windows 11 Pro
+1. Create an Ubuntu 24.04 LTS VM using Hyper-V, with an External Virtual Switch when LAN access is needed.
+2. Give the VM a stable LAN address via DHCP reservation or a correctly configured static address.
+3. Install the worker and Cockpit, test locally, and verify real worker telemetry. Restrict Cockpit TCP 9090 to trusted LAN/VPN clients.
+4. Keep worker connections outbound; do not open router ports for home workers.
+
+## Optional public coordinator — any provider
+1. Provision a compatible Ubuntu host and verify its reachable public IPv4/IPv6 endpoint or secure ingress arrangement.
+2. Configure SSH-key administration, non-root user, automatic updates, backups, monitoring, restrictive host/cloud firewalls for both IP families, and TLS.
+3. Point the approved DNS hostname to the endpoint only when the service is ready and authorised. Test DNS, TLS, firewall rules, authenticated enrollment and node revocation.
+4. Never expose an unauthenticated API, Ollama instance, private admin panel or worker port.
+5. Keep coordination distinct from blockchain consensus or token issuance.
 
 ## Release gates
-- Coordinator registration, signed/authenticated jobs, worker isolation and access controls implemented and tested.
-- Specialist AI endpoints require login, per-user permissions, rate limiting and abuse controls.
-- Public claims must reflect real functionality; do not claim a functioning cryptocurrency, independently audited security, or quantum resistance until verified.
-- Multi-coordinator failover, post-quantum migration and decentralised consensus remain future engineering milestones.
+Coordinator registration, authenticated job transport, node revocation, worker isolation, abuse controls, audit logs and fail-safe behavior require implementation and testing before public use. Cryptocurrency rewards, quantum-resistant security and distributed consensus are not live or audited.
 
-## Information needed after Droplet creation
-Ubuntu version, RAM size, assigned public IPv6, and whether SSH access works. Never share passwords, private SSH keys or API tokens.
+Project: https://github.com/initialcomms/qbitcoin
+Architecture: https://github.com/initialcomms/qbitcoin/blob/main/docs/architecture/multi-node-control-plane.md
