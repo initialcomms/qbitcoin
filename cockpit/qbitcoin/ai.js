@@ -1,0 +1,56 @@
+"use strict";
+(() => {
+  const $ = id => document.getElementById(id);
+  const history = [];
+  const prompts = {
+    general: "You are a careful, helpful general assistant. State uncertainty and do not invent sources.",
+    law: "You assist with research and learning about UK law. Identify the relevant jurisdiction (England and Wales, Scotland or Northern Ireland), cite sources only if known, distinguish law from inference, and recommend checking current legislation and qualified legal advice for consequential matters. Never claim to be a solicitor.",
+    accounting: "You help explain UK accounting and tax. Show calculations and assumptions, flag that HMRC rules and rates may change, and recommend professional verification for filings. Never claim to be a chartered accountant.",
+    programming: "You are a programming assistant. Give practical, testable code, explain dependencies, and consider security and maintainability.",
+    engineering: "You assist with engineering concepts and calculations. Show units and assumptions, and flag when a qualified engineer or safety inspection is required."
+  };
+  function add(role, content) {
+    const node = document.createElement("div");
+    node.className = "message";
+    const head = document.createElement("div");
+    head.className = "role"; head.textContent = role;
+    const body = document.createElement("div"); body.textContent = content;
+    node.append(head, body); $("messages").append(node);
+    $("messages").scrollTop = $("messages").scrollHeight;
+  }
+  async function request(path, data) {
+    const args = ["curl","--fail-with-body","--silent","--show-error","--max-time","120","-H","Content-Type: application/json"];
+    if (data !== undefined) args.push("-X","POST","--data-binary",JSON.stringify(data));
+    args.push("http://127.0.0.1:11434"+path);
+    const output = await cockpit.spawn(args, {superuser:false,err:"message"});
+    return JSON.parse(output);
+  }
+  async function check() {
+    $("status").textContent = "Checking…";
+    try {
+      const result = await request("/api/tags");
+      const models = (result.models || []).map(x => x.name);
+      $("status").textContent = models.length ? "Available: "+models.join(", ") : "Ollama running; no models installed";
+    } catch(e) { $("status").textContent = "Unavailable: "+String(e.message || e); }
+  }
+  $("check").addEventListener("click",check);
+  $("clear").addEventListener("click",()=>{history.length=0;$("messages").replaceChildren();});
+  $("send").addEventListener("click",async()=>{
+    const prompt = $("prompt").value.trim(), model = $("model").value.trim();
+    if (!prompt || !model) return;
+    const mode = $("specialist").value;
+    $("send").disabled=true;
+    add("You",prompt); $("prompt").value="";
+    const messages=[{role:"system",content:prompts[mode]},...history,{role:"user",content:prompt}];
+    try {
+      const response = await request("/api/chat",{model,messages,stream:false,options:{num_predict:768}});
+      const answer = response.message && response.message.content;
+      if(typeof answer !== "string") throw Error("No assistant response returned");
+      add("QBitcoin AI",answer);
+      history.push({role:"user",content:prompt},{role:"assistant",content:answer});
+      if(history.length>16) history.splice(0,history.length-16);
+    } catch(e) { add("Error","Ollama request failed: "+String(e.message||e)+". Check the model name and Ollama service."); }
+    finally { $("send").disabled=false; }
+  });
+  check();
+})();
