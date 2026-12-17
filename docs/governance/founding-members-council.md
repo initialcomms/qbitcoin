@@ -42,3 +42,13 @@ Founder to confirm initial member list and agree charter, quorum, amendment thre
 - Removal from governance does not automatically confiscate lawfully owned tokens, funds, or other property.
 - Explore a separately governed Founding Members Protection Fund funded only from approved future revenue or contributions. Compensation would cover defined, evidenced losses caused by fraud or serious misconduct, subject to independent assessment, eligibility criteria, funding availability, payout caps, and appropriate legal/insurance review.
 - No compensation guarantee, insurance coverage, or automatic release from legal liability is created by this proposal.
+
+## Founding-member infrastructure contributions and rewards — proposal (17 December 2026)
+- Founding members may voluntarily help fund DigitalOcean Droplet rental, bandwidth, backups, monitoring, domain infrastructure and other approved operating costs, or donate suitable equipment and services.
+- Maintain a transparent ledger recording the contributor's consent, amount, currency, date, purpose, receipts, reimbursement status and any approved reward. Limit public disclosure of personal information.
+- Distinguish (a) repayment of pre-approved, evidenced operating expenses; (b) voluntary donations with no expectation of repayment; and (c) contributions eligible for a separately approved reward programme.
+- Any reward must be defined prospectively, with published eligibility, caps, funding source, and tax/legal treatment. Potential rewards include non-financial recognition, service credits, or future network rewards only after the network and applicable rules exist. Do not promise token value, investment returns, interest or guaranteed payouts.
+- No requirement to contribute money to obtain or retain founding-member status. Financial contribution does not increase founding voting weight: one eligible founding member, one vote.
+- Avoid exposing personal billing details or granting DigitalOcean administrator credentials to contributors. Hosting contracts and payments remain under authorised account ownership.
+- Require founder/council approval for material recurring spending, conflicts-of-interest disclosures and regular cost reports.
+- This scheme is proposed only: no contributions are being solicited, no reward programme is live, and no payouts are authorised.
