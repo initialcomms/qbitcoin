@@ -34,3 +34,14 @@ Related documents:
 - [Provider-independent deployment](../deployment/gunkai-digitalocean-launch.md)
 - [Multi-node control plane](multi-node-control-plane.md)
 - [Founding members governance](../governance/founding-members-council.md)
+
+## Optional Home Assistant on coordinator/master installations
+- During coordinator setup, offer **Install Home Assistant?** (default No). Explain that Home Assistant is optional and is not required to run QBitcoin or become a founding member.
+- Recommend a separate Home Assistant OS VM for full add-on/supervisor functionality, especially on Windows 11 Pro Hyper-V; on an Ubuntu host, offer an explicitly supported isolated deployment (for example Home Assistant Container) with clear feature limitations. Do not install Home Assistant Supervised directly onto the QBitcoin Ubuntu host.
+- Check CPU, RAM, disk and network capacity before offering co-location. Avoid overcommitting compute that QBitcoin workers need.
+- Provide a Cockpit **Home Assistant** tile showing configured URL, reachable/unreachable status, and a link to its authenticated web UI. Never claim QBitcoin automatically tracks smart-home devices without a configured integration.
+- Optionally integrate Home Assistant sensor data into QBitcoin Cockpit for node power, temperatures, energy costs and automation schedules using explicitly approved, least-privilege credentials; avoid storing tokens in the browser or Git repository.
+- Keep Home Assistant on a private LAN/VPN, with no default public port forwarding. The QBitcoin public TCP 443 coordinator endpoint must not automatically expose Home Assistant's TCP 8123.
+- Require consent for firewall changes, show rollback and uninstall options, and keep Home Assistant upgrades, backups and credentials independent of QBitcoin.
+- Installer must work identically when Home Assistant is declined or already installed; offer **Connect existing Home Assistant** instead of duplicating installations.
+- Acceptance tests: install/skip/existing-instance flows; verify dashboard link and health check; verify isolation, no accidental internet exposure, and no resource starvation. **Planned feature, not yet implemented or tested.**
