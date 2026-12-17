@@ -2,6 +2,16 @@
 
 Linux-first experimental distributed computing, AI and heat reuse project.
 
+## Visual previews — concept designs
+
+These are **illustrative UI mockups, not screenshots of a running QBitcoin node**. They contain no verified live telemetry or working invitation flow.
+
+![QBitcoin Cockpit concept](docs/images/qbitcoin-cockpit-concept.svg)
+
+![Join QBitcoin founding member concept](docs/images/qbitcoin-join-concept.svg)
+
+The [founding-member installer work item](https://github.com/initialcomms/qbitcoin/issues/2) tracks implementation and testing. Share this repository as a preview only, not as a working installation link.
+
 ## Current state — start here
 - **Python/SQLite demo:** experimental local scheduler, deterministic hash jobs and demo credits only. No real cryptocurrency or production network.
 - **Cockpit for Linux extension:** initial source code is available in [cockpit/qbitcoin](cockpit/qbitcoin/) with [installation and troubleshooting instructions](cockpit/README.md). It adds a QBitcoin page inside the **existing open-source Cockpit Linux administration interface**. It currently queries the local `qbitcoin.service` systemd status; compute, heat, power and rewards are not connected.
