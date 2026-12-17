@@ -34,3 +34,11 @@ Founder to confirm initial member list and agree charter, quorum, amendment thre
 - Give advance notice, evidence, a chance to respond, a recusal process, and independent appeal. A two-thirds vote of eligible, non-conflicted council members is proposed for removal, subject to an agreed quorum.
 - Inactivity can first lead to voluntary inactive status, with a clear route to restoring voting rights.
 - These rules are proposals pending founder and initial-member agreement, not enacted policy.
+
+## Member misconduct, removal and protection fund — proposal (17 December 2026)
+- A founding member may be temporarily suspended from sensitive access where there is credible evidence of imminent harm, subject to prompt independent review.
+- Permanent removal from active voting requires notice of allegations, access to relevant evidence where lawful, opportunity to respond, conflict-of-interest recusals, and at least a two-thirds vote of eligible non-conflicted founding members, with a quorum and appeal mechanism defined in the charter.
+- The member concerned does not vote on their own case. Disagreement, criticism and ordinary inactivity alone are not misconduct.
+- Removal from governance does not automatically confiscate lawfully owned tokens, funds, or other property.
+- Explore a separately governed Founding Members Protection Fund funded only from approved future revenue or contributions. Compensation would cover defined, evidenced losses caused by fraud or serious misconduct, subject to independent assessment, eligibility criteria, funding availability, payout caps, and appropriate legal/insurance review.
+- No compensation guarantee, insurance coverage, or automatic release from legal liability is created by this proposal.
