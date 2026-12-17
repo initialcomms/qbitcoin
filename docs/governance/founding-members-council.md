@@ -61,3 +61,11 @@ Founder to confirm initial member list and agree charter, quorum, amendment thre
 - No rewards for merely buying governance influence. One eligible founding member retains one vote irrespective of coin balance, controller count, or reward tier.
 - Avoid guaranteed returns on hosting payments. Separate expense reimbursement, voluntary contributions, and compensation for actual service; review UK legal, tax and token classification implications before any public offering.
 - No token issuance or reward mechanism is live yet; exact rates remain subject to tokenomics modelling and founding governance approval.
+
+## Optional game-like controller experience — proposal (17 December 2026)
+- Cockpit may display a controller's verified service hours, simulated QBTC earned, contribution streaks, and progress toward non-financial badges such as First Node, Reliable Helper, and Infrastructure Supporter.
+- Use a playful dashboard, not gambling mechanics: no loot boxes, paid chance rewards, manipulative streak pressure, or pay-to-win voting.
+- Suggested prototype: 1 simulated QBTC per verified service-hour, up to 2 for approved additional infrastructure duties, with caps and anti-abuse checks. Show "simulation only" until issuance is implemented and approved.
+- Celebrate real contributions (completed jobs, uptime and support) without encouraging wasteful computation or keeping machines running solely for points.
+- Badges and rankings must not increase governance votes. Members can opt out of public leaderboards and protect their privacy.
+- Keep costs, energy usage, and environmental impact visible alongside rewards. Reward economics remain subject to security and tokenomics review.
