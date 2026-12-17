@@ -3,7 +3,7 @@
 Status: proposal, not deployed. Target: 1.x incremental releases.
 
 ## Goals
-- Small, replaceable coordinator nodes on DigitalOcean or another provider.
+- Small, replaceable coordinator nodes on any approved compatible host: self-hosted, Hyper-V VM, DigitalOcean or another provider.
 - Independently operated Ubuntu worker nodes over IPv6 (IPv4 fallback).
 - Useful compute and specialist AI jobs with verifiable results, not fabricated monetary rewards.
 - Minimize centralization: coordinator hosting is not blockchain consensus.
@@ -30,7 +30,7 @@ Client submits job with idempotency key -> API validates -> durable queue -> coo
 ## Deployment phases
 1. **Local prototype**: one coordinator, PostgreSQL and two Ubuntu workers on a private network; authenticated IPv6 job exchange.
 2. **Resilience**: two stateless coordinators behind load balancer, shared durable store, simulated failure and lease recovery.
-3. **DigitalOcean pilot**: containerized coordinators, managed database, metrics, backups, budget alarms, infrastructure-as-code and controlled worker enrollment.
+3. **Provider-independent pilot**: containerized coordinators on any approved host with a reachable public endpoint or secure overlay, durable storage, metrics, backups, budget alarms, infrastructure-as-code and controlled worker enrollment. DigitalOcean is an optional provider, not a dependency.
 4. **Scale-out**: horizontal autoscaling from queue depth/latency, multiple fault domains, disaster recovery exercises and independent hosting providers.
 5. **Governance**: transparent donation accounting, funding controls and independent network governance; never equate donation-funded server ownership with consensus authority.
 
@@ -42,3 +42,10 @@ Client submits job with idempotency key -> API validates -> durable queue -> coo
 - No public unauthenticated endpoints or leaked user data.
 
 This document is architecture only; it does not claim that networking, consensus, monetary rewards, or DigitalOcean deployment is operational.
+
+## Addressing and discovery
+- Operators may use a static public IPv4 address or global IPv6 address, or a stable DNS hostname resolving to a correctly routed endpoint. A private fixed LAN address alone does not make a node reachable over the internet; CGNAT may prevent direct ingress.
+- Prefer a stable hostname and certificate-validated TLS endpoint so hosting providers and IP addresses can change without reconfiguring every worker.
+- DNS A/AAAA records can point to self-hosted or cloud endpoints. Dynamic DNS or a secured reverse tunnel/overlay may be appropriate if public addressing changes; these are deployment options, not implemented features.
+- Worker enrollment must verify coordinator identity; no trust-on-first-use of arbitrary IPs and no disabled TLS validation.
+- Local worker nodes continue to make outbound authenticated connections. Never expose Cockpit or Ollama directly to the internet.
