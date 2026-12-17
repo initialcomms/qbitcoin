@@ -26,3 +26,11 @@ Give the first trusted people invited to test and build QBitcoin a durable voice
 
 ## Next steps
 Founder to confirm initial member list and agree charter, quorum, amendment threshold and procedures before implementation. No member has yet been formally appointed by this document.
+
+## Proposed tenure compromise (17 December 2026)
+- Founding-member recognition is permanent and honorary; active voting eligibility is reviewed every three years.
+- Voting continues by default. Review is not automatic removal or a fresh popularity contest.
+- Grounds for suspension or removal are narrowly defined: substantiated serious misconduct, a significant unresolved conflict of interest, or prolonged inactivity after reasonable attempts to contact the member. Mere dissent is never grounds.
+- Give advance notice, evidence, a chance to respond, a recusal process, and independent appeal. A two-thirds vote of eligible, non-conflicted council members is proposed for removal, subject to an agreed quorum.
+- Inactivity can first lead to voluntary inactive status, with a clear route to restoring voting rights.
+- These rules are proposals pending founder and initial-member agreement, not enacted policy.
