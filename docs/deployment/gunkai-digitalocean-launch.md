@@ -32,3 +32,13 @@ Coordinator registration, authenticated job transport, node revocation, worker i
 
 Project: https://github.com/initialcomms/qbitcoin
 Architecture: https://github.com/initialcomms/qbitcoin/blob/main/docs/architecture/multi-node-control-plane.md
+
+## Single-port ingress and installer-managed host firewall (proposal, 17 December 2026)
+- The preferred public coordinator deployment exposes **TCP 443 only** from the router to the coordinator's reserved/fixed LAN IP. A reverse proxy/API gateway terminates TLS and routes authenticated traffic to internal services over localhost, Unix sockets, or an isolated internal network.
+- No blanket forwarding of all ports. TCP 443 should only be forwarded **after** a hardened gateway, valid TLS certificate, authentication, rate limiting, node revocation and security tests are in place. Until then, keep the pilot LAN-only or VPN-only.
+- Workers connect outbound to the coordinator over authenticated HTTPS/TLS; home worker nodes do not need inbound router port forwarding.
+- Installer may propose and, after explicit administrator consent, configure the **Ubuntu host firewall** (e.g. UFW/nftables): deny unsolicited inbound by default; permit TCP 443 only on a public coordinator; allow SSH TCP 22 and Cockpit TCP 9090 only from specified trusted LAN/VPN/admin ranges where required; enforce both IPv4 and IPv6 policies. Avoid locking out the administrator: confirm management access before enforcing.
+- The application must **not** silently modify router/NAT rules, enable UPnP/NAT-PMP/PCP, or open additional public ports. Router changes remain explicit, manual operator actions.
+- Cockpit should show a read-only list of active listening ports, the firewall policy, the proposed change and the reason for each exception. Adding a feature that needs a new port requires an authenticated, auditable approval step and rollback path. Never assume a host firewall exception automatically changes upstream routers/cloud firewalls.
+- Other public ports are not automatically necessary for separate services: route supported HTTPS applications behind the gateway; if a protocol genuinely requires a separate port, document the security justification and require approval.
+- This is design guidance, not a claim that the installer, reverse proxy, or automatic firewall controls are implemented.
