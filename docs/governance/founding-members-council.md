@@ -52,3 +52,12 @@ Founder to confirm initial member list and agree charter, quorum, amendment thre
 - Avoid exposing personal billing details or granting DigitalOcean administrator credentials to contributors. Hosting contracts and payments remain under authorised account ownership.
 - Require founder/council approval for material recurring spending, conflicts-of-interest disclosures and regular cost reports.
 - This scheme is proposed only: no contributions are being solicited, no reward programme is live, and no payouts are authorised.
+
+## Founding controller hourly rewards — illustrative proposal (17 December 2026)
+- Original founding controllers may earn modest QBitcoin rewards for **verified useful network service**, not merely for their title or an idle connection.
+- Example starting rates for simulation only: 1 QBTC per verified service-hour for a qualifying founding controller, and up to 2 QBTC per verified service-hour for a higher infrastructure-support tier, subject to objective eligibility and approval.
+- At 24/7 verified service, illustrative annual accrual is 8,760 QBTC at 1/hour or 17,520 QBTC at 2/hour; these are not monetary valuations or promises.
+- Define service verification (uptime plus authenticated completed tasks or validated infrastructure duties), anti-Sybil rules, rate caps, a network-wide emission budget, and independent audit before activation.
+- No rewards for merely buying governance influence. One eligible founding member retains one vote irrespective of coin balance, controller count, or reward tier.
+- Avoid guaranteed returns on hosting payments. Separate expense reimbursement, voluntary contributions, and compensation for actual service; review UK legal, tax and token classification implications before any public offering.
+- No token issuance or reward mechanism is live yet; exact rates remain subject to tokenomics modelling and founding governance approval.
