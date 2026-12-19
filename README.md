@@ -1,5 +1,7 @@
 # QBitcoin
 
+**[v1.0.14 — Gunkai compact worker-message prototype](docs/GUNKAI_COMPACT_COMMUNICATION_1.0.14.md)** — local codec and tests; not yet a connected AI network.
+
 **[v1.0.13 — PowerDNS setup guide for seven cloud providers](docs/POWERDNS_SEVEN_CLOUD_PIONEERS_1.0.13.md)** (planning and manual test steps; no servers deployed).
 
 **New: [Easy Start v1.0.12 — Ubuntu test installer and network roadmap](EASY_START_1.0.12.md).** One-command local tests and optional Cockpit UI file installation; **not** a live AI worker or mining network.
