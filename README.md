@@ -1,6 +1,6 @@
 # QBitcoin
 
-**[v1.0.14 — Gunkai compact worker-message prototype](docs/GUNKAI_COMPACT_COMMUNICATION_1.0.14.md)** — local codec and tests; not yet a connected AI network.
+**[v1.0.14 — QBitcoin compact worker-message prototype](docs/QBITCOIN_COMPACT_COMMUNICATION_1.0.14.md)** — local codec and tests; not yet a connected AI network.
 
 **[v1.0.13 — PowerDNS setup guide for seven cloud providers](docs/POWERDNS_SEVEN_CLOUD_PIONEERS_1.0.13.md)** (planning and manual test steps; no servers deployed).
 
