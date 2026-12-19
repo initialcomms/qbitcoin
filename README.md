@@ -1,5 +1,7 @@
 # QBitcoin
 
+**New: [Easy Start v1.0.12 — Ubuntu test installer and network roadmap](EASY_START_1.0.12.md).** One-command local tests and optional Cockpit UI file installation; **not** a live AI worker or mining network.
+
 Linux-first experimental distributed computing, AI and heat reuse project.
 
 ## Visual previews — concept designs
