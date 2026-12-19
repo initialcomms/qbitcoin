@@ -21,7 +21,7 @@ The menu offers **local demo/tests**, **Cockpit UI files**, or **both**. It uses
 1. **Installer:** signed, reviewed, idempotent setup for Master, AI Worker, or Both; secure enrollment and rollback.
 2. **Collaborative AI:** independently sandboxed agents for planning, coding, research and verification, communicating via an authenticated coordinator; resource quotas and user consent.
 3. **Reward accounting:** test-only points for verified useful work, not number of agents; abuse prevention.
-4. **DNS and pioneer nodes:** start with ordinary DNS and a few separately funded pioneer discovery nodes (DigitalOcean is an option); AI workers may propose changes, but an audited policy controller approves and can roll back changes. No DNS credentials in agents.
+4. **DNS and pioneer nodes:** start with ordinary DNS and a few separately funded pioneer discovery nodes (DigitalOcean, Google Cloud and Amazon AWS are proposed independent pioneer hosts; Rackspace is an optional alternative. These are planning choices, not deployed infrastructure); AI workers may propose changes, but an audited policy controller approves and can roll back changes. No DNS credentials in agents.
 5. **Geographic resilience:** opt-in, privacy-preserving region-level network health; small capped simulated bonuses for independently verified useful coverage, not simply distant IP addresses.
 6. **Cockpit:** network status, worker conversations, tasks, resource limits, DNS health, and test reward history.
 
