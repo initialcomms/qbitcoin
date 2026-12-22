@@ -29,16 +29,32 @@
   }
   async function check() {
     $("status").textContent = "Checking…";
+    const select = $("model");
+    const previous = select.value;
     try {
       const result = await request("/api/tags");
-      const models = (result.models || []).map(x => x.name);
-      $("status").textContent = models.length ? "Available: "+models.join(", ") : "Ollama running; no models installed";
-    } catch(e) { $("status").textContent = "Unavailable: "+String(e.message || e); }
+      const models = [...new Set((result.models || []).map(x => x.name).filter(x => typeof x === "string" && x.length))].sort();
+      select.replaceChildren();
+      if (!models.length) {
+        select.add(new Option("No models installed", ""));
+        select.disabled = true;
+        $("status").textContent = "Ollama running; no models installed";
+      } else {
+        for (const name of models) select.add(new Option(name, name));
+        select.value = models.includes(previous) ? previous : models[0];
+        select.disabled = false;
+        $("status").textContent = "Ollama running · " + models.length + " installed model(s)";
+      }
+    } catch(e) {
+      select.replaceChildren(new Option("Ollama unavailable", ""));
+      select.disabled = true;
+      $("status").textContent = "Unavailable: " + String(e.message || e);
+    }
   }
   $("check").addEventListener("click",check);
   $("clear").addEventListener("click",()=>{history.length=0;$("messages").replaceChildren();});
   $("send").addEventListener("click",async()=>{
-    const prompt = $("prompt").value.trim(), model = $("model").value.trim();
+    const prompt = $("prompt").value.trim(), model = $("model").value;
     if (!prompt || !model) return;
     const mode = $("specialist").value;
     $("send").disabled=true;
